@@ -1,5 +1,5 @@
 # kirin
-Kotlin port of Kurumi that is Java port of KopiLua and Lua   
+[WIP] Kotlin port of Kurumi that is Java port of KopiLua and Lua, working in progress
 This name is from 緋弾のアリアAA, 島 麒麟（しま きりん）  
 
 ## Main Entry  
