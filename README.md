@@ -10,6 +10,6 @@ This name is from 緋弾のアリアAA, 島 麒麟（しま きりん）
 * Not good if after throwing Exception
 
 ## History
-* 2020-02-08: Migrate to Android Studio Rabbit 2 | 2026.2.2 Patch3, but if CATCH_EXCEPTIONS = true and run failed (like input 'ls'), after, it will fail always
+* 2026-12-02: Migrate to Android Studio Rabbit 2 | 2026.2.2 Patch3, but if CATCH_EXCEPTIONS = true and run failed (like input 'ls'), after, it will fail always
 * 2020-02-08: Run success in old Android Studio 
 * 2020-01-03: Build success, run failed  
