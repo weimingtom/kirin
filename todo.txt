@@ -17,3 +17,10 @@ and or xor
 
 
 as Byte -> toByte() : runtime diff
+
+--------
+
+const val CATCH_EXCEPTIONS = true //false
+
+//Dump(pc.pc, i);
+---------

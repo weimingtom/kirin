@@ -46,8 +46,8 @@ object LuaParser {
             expkind.VNONRELOC -> return 12
             expkind.VCALL -> return 13
             expkind.VVARARG -> return 14
+            null -> throw RuntimeException("expkindToInt error")
         }
-        throw RuntimeException("expkindToInt error")
     }
 
     fun hasmultret(k: expkind?): Int {

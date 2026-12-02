@@ -260,8 +260,8 @@ object LuaOpCodes {
             OpCode.OP_CLOSE -> return 35
             OpCode.OP_CLOSURE -> return 36
             OpCode.OP_VARARG -> return 37
+            null -> throw RuntimeException("OpCode error")
         }
-        throw RuntimeException("OpCode error")
     }
 
     fun longToOpCode(code: Long): OpCode {
@@ -341,7 +341,7 @@ object LuaOpCodes {
     }
 
     fun testAMode(m: OpCode): Int {
-        return (luaP_opmodes[m.getValue()] and (1 shl 6)).toInt()
+        return (luaP_opmodes[m.getValue()] and ((1 shl 6).toByte())).toInt()
     }
 
     fun testTMode(m: OpCode): Int {

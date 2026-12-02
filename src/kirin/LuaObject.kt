@@ -655,13 +655,13 @@ object LuaObject {
         var n = 1
         pushstr(L, CharPtr.Companion.toCharPtr(""))
         while (true) {
-            val e: CharPtr = CLib.strchr(fmt, '%')!!
+            val e: CharPtr? = CLib.strchr(fmt, '%')
             if (CharPtr.Companion.isEqual(e, null)) {
                 break
             }
             setsvalue2s(L, L!!.top!!, LuaString.luaS_newlstr(L, fmt, CharPtr.Companion.minus(e, fmt))) //(uint)
             LuaDo.incr_top(L)
-            when (e.get(1)) {
+            when (e!!.get(1)) {
                 's' -> {
                     val o = argp[parm_index++]
                     var s: CharPtr? = o as? CharPtr as CharPtr?

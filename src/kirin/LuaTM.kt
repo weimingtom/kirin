@@ -37,8 +37,8 @@ object LuaTM {
             TMS.TM_CONCAT -> return 15
             TMS.TM_CALL -> return 16
             TMS.TM_N -> return 17
+            null -> throw RuntimeException("convertTMStoInt error")
         }
-        throw RuntimeException("convertTMStoInt error")
     }
 
     fun gfasttm(g: global_State?, et: Table?, e: TMS): TValue? {

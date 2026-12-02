@@ -1,12 +1,15 @@
 # kirin
-[WIP] Kotlin port of Kurumi that is Java port of KopiLua and Lua, working in progress  
+Kotlin port of Kurumi that is Java port of KopiLua and Lua   
 This name is from 緋弾のアリアAA, 島 麒麟（しま きりん）  
 
-## **DONNOT USE ME NOW**   
-**DONNOT USE ME NOW**   
-
 ## Main Entry  
-see src/kirin/Program.kt  
+* (x) see src/kirin/Program.kt  
+* see src/test.kt
 
-## Status  
-2020-01-03: Build success, run failed  
+## Status
+* Not good if after throwing Exception
+
+## History
+* 2020-02-08: Migrate to Android Studio Rabbit 2 | 2026.2.2 Patch3, but if CATCH_EXCEPTIONS = true and run failed (like input 'ls'), after, it will fail always
+* 2020-02-08: Run success in old Android Studio 
+* 2020-01-03: Build success, run failed  

@@ -97,7 +97,7 @@ object LuaLex {
     const val MAXSRC = 80
     fun luaX_token2str(ls: LexState, token: Int): CharPtr? {
         return if (token < FIRST_RESERVED) {
-            LuaLimits.lua_assert(token == (token as Byte).toInt())
+            LuaLimits.lua_assert(token == token.toByte().toInt())
             if (CLib.iscntrl(token)) LuaObject.luaO_pushfstring(
                 ls.L,
                 CharPtr.Companion.toCharPtr("char(%d)"),

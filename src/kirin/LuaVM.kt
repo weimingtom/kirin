@@ -525,28 +525,31 @@ object LuaVM {
         StreamProxy.Companion.Write("" + LuaOpCodes.luaP_opnames[LuaOpCodes.GET_OPCODE(i).getValue()].toString() + "\t") //"{0,-10}\t"
         when (LuaOpCodes.GET_OPCODE(i)) {
             OpCode.OP_CLOSE -> {
-                StreamProxy.Companion.Write("" + A + "")
+                StreamProxy.Write("" + A + "")
             }
             OpCode.OP_MOVE, OpCode.OP_LOADNIL, OpCode.OP_GETUPVAL, OpCode.OP_SETUPVAL, OpCode.OP_UNM, OpCode.OP_NOT, OpCode.OP_RETURN -> {
-                StreamProxy.Companion.Write("$A, $B")
+                StreamProxy.Write("$A, $B")
             }
             OpCode.OP_LOADBOOL, OpCode.OP_GETTABLE, OpCode.OP_SETTABLE, OpCode.OP_NEWTABLE, OpCode.OP_SELF, OpCode.OP_ADD, OpCode.OP_SUB, OpCode.OP_MUL, OpCode.OP_DIV, OpCode.OP_POW, OpCode.OP_CONCAT, OpCode.OP_EQ, OpCode.OP_LT, OpCode.OP_LE, OpCode.OP_TEST, OpCode.OP_CALL, OpCode.OP_TAILCALL -> {
-                StreamProxy.Companion.Write("$A, $B, $C")
+                StreamProxy.Write("$A, $B, $C")
             }
             OpCode.OP_LOADK -> {
-                StreamProxy.Companion.Write("$A, $Bx")
+                StreamProxy.Write("$A, $Bx")
             }
             OpCode.OP_GETGLOBAL, OpCode.OP_SETGLOBAL, OpCode.OP_SETLIST, OpCode.OP_CLOSURE -> {
-                StreamProxy.Companion.Write("$A, $Bx")
+                StreamProxy.Write("$A, $Bx")
             }
             OpCode.OP_TFORLOOP -> {
-                StreamProxy.Companion.Write("$A, $C")
+                StreamProxy.Write("$A, $C")
             }
             OpCode.OP_JMP, OpCode.OP_FORLOOP, OpCode.OP_FORPREP -> {
-                StreamProxy.Companion.Write("$A, $sBx")
+                StreamProxy.Write("$A, $sBx")
+            }
+
+            OpCode.OP_MOD, OpCode.OP_LEN, OpCode.OP_TESTSET, OpCode.OP_VARARG -> {
+                StreamProxy.Companion.WriteLine()
             }
         }
-        StreamProxy.Companion.WriteLine()
     }
 
     fun luaV_execute(L: lua_State, nexeccalls: Int) {
@@ -592,7 +595,7 @@ object LuaVM {
                     ) <= L.stacksize
                 )
                 LuaLimits.lua_assert(L.top === L.ci!!.top || LuaDebug.luaG_checkopenop(i) != 0)
-                Dump(pc.pc, i);
+                //Dump(pc.pc, i);
                 var reentry2 = false
                 when (LuaOpCodes.GET_OPCODE(i)) {
                     OpCode.OP_MOVE -> {

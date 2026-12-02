@@ -394,7 +394,7 @@ object CLib {
         return try {
             val result: Int = stream!!.Read(bytes, 0, num_bytes)
             for (i in 0 until result) {
-                ptr[i] = bytes[i].toChar()
+                ptr[i] = bytes[i].toInt().toChar()
             }
             result / size
         } catch (e: Exception) {

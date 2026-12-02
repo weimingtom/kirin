@@ -98,7 +98,7 @@ object LuaLimits {
     }
 
     fun cast_byte(i: Double): Byte { //lua_Number - lu_byte
-        return i.toByte() //lu_byte
+        return i.toInt().toByte() //lu_byte
     }
 
     //public static Byte/*lu_byte*/ cast_byte(object i)

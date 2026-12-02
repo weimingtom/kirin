@@ -16,7 +16,7 @@ import kirin.LuaState.lua_State
 //using TValue = Lua.TValue;
 //using lua_Number = System.Double;
 object LuaConf {
-    const val CATCH_EXCEPTIONS = false
+    const val CATCH_EXCEPTIONS = true //false
     //
 //		 ** ==================================================================
 //		 ** Search for "@@" to find all configurable definitions.

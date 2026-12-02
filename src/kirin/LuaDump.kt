@@ -18,7 +18,7 @@ object LuaDump {
         val bytes = t.ObjToBytes(b!!)
         val ch = CharArray(bytes!!.size)
         for (i in bytes!!.indices) {
-            ch[i] = bytes[i].toChar()
+            ch[i] = bytes[i].toInt().toChar()
         }
         val str: CharPtr = CharPtr.Companion.toCharPtr(ch)
         DumpBlock(str, str.chars!!.size, D) //(uint)

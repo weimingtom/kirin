@@ -145,7 +145,7 @@ object LuaStrLib {
         while (i <= n) {
             val c: Int = LuaAuxLib.luaL_checkint(L, i)
             LuaAuxLib.luaL_argcheck(L, (c as Byte).toInt() == c, i, "invalid value")
-            LuaAuxLib.luaL_addchar(b, c.toByte().toChar())
+            LuaAuxLib.luaL_addchar(b, c.toByte().toInt().toChar())
             i++
         }
         LuaAuxLib.luaL_pushresult(b)
@@ -160,7 +160,7 @@ object LuaStrLib {
             val bytes: ByteArray? = t.ObjToBytes2(b)
             val chars = CharArray(bytes!!.size)
             for (i in bytes!!.indices) {
-                chars[i] = bytes[i].toChar()
+                chars[i] = bytes[i].toInt().toChar()
             }
             b = CharPtr(chars)
         }
